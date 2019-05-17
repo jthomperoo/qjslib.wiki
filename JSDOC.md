@@ -6,59 +6,22 @@ Static class providing utility functions for QRadar
 **Kind**: global class  
 
 * [QRadar](#QRadar)
-    * _instance_
-        * [.openAssetForIpAddress(ipAddress, [openWindow])](#QRadar+openAssetForIpAddress)
-        * [.getNamedService(services, serviceName, serviceVersion)](#QRadar+getNamedService) ⇒ <code>Object</code>
-    * _static_
-        * [.getApplicationId()](#QRadar.getApplicationId) ⇒ <code>Number</code>
-        * [.getApplicationBaseUrl([id])](#QRadar.getApplicationBaseUrl) ⇒ <code>String</code>
-        * [.getSelectedRows()](#QRadar.getSelectedRows) ⇒ <code>Array</code>
-        * [.getItemId()](#QRadar.getItemId) ⇒ <code>String</code>
-        * [.rest(args)](#QRadar.rest)
-        * [.fetch(path, options)](#QRadar.fetch) ⇒
-        * [.getCurrentUser()](#QRadar.getCurrentUser) ⇒ <code>Object</code>
-        * [.openOffense(offenseId, [openWindow])](#QRadar.openOffense)
-        * [.openAsset(assetId, [openWindow])](#QRadar.openAsset)
-        * [.openEventSearch(aql, [openWindow])](#QRadar.openEventSearch)
-        * [.openFlowSearch(aql, [openWindow])](#QRadar.openFlowSearch)
-        * [.getNamedServiceEndpoint(service, endpointName)](#QRadar.getNamedServiceEndpoint) ⇒ <code>Object</code>
-        * [.buildNamedServiceEndpointRestArgs(restArgs, endpoint, [parameterValues], [bodyValue])](#QRadar.buildNamedServiceEndpointRestArgs) ⇒ <code>Object</code>
-        * [.callNamedServiceEndpoint(serviceName, serviceVersion, endpointName, restArgs, [parameterValues], [bodyValue])](#QRadar.callNamedServiceEndpoint)
-
-<a name="QRadar+openAssetForIpAddress"></a>
-
-### qRadar.openAssetForIpAddress(ipAddress, [openWindow])
-Opens the details page of an asset for an IP address, either in a new window or in the Assets tab.
-
-**Kind**: instance method of [<code>QRadar</code>](#QRadar)  
-**Throws**:
-
-- Error if ipAddress is not supplied or if the asset could not be displayed.
-
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| ipAddress | <code>String</code> |  | The IP address of the asset to be viewed. |
-| [openWindow] | <code>boolean</code> | <code>true</code> | If true, open the result in a new window.                                      Otherwise, open in the Assets tab. |
-
-<a name="QRadar+getNamedService"></a>
-
-### qRadar.getNamedService(services, serviceName, serviceVersion) ⇒ <code>Object</code>
-Selects and returns a service from a list retrieved by a /gui_app_framework/named_services
-REST API call.
-
-**Kind**: instance method of [<code>QRadar</code>](#QRadar)  
-**Returns**: <code>Object</code> - The service with the given name and version from the services list.  
-**Throws**:
-
-- Error if the services list did not contain an entry with the given name and version.
-
-
-| Param | Type | Description |
-| --- | --- | --- |
-| services | <code>Array</code> | The array returned by /gui_app_framework/named_services. |
-| serviceName | <code>String</code> | The name of the service to look for in services. |
-| serviceVersion | <code>String</code> | The version of the service to look for in services. |
+    * [.getApplicationId()](#QRadar.getApplicationId) ⇒ <code>Number</code>
+    * [.getApplicationBaseUrl([id])](#QRadar.getApplicationBaseUrl) ⇒ <code>String</code>
+    * [.getSelectedRows()](#QRadar.getSelectedRows) ⇒ <code>Array</code>
+    * [.getItemId()](#QRadar.getItemId) ⇒ <code>String</code>
+    * [.rest(args)](#QRadar.rest)
+    * [.fetch(path, options)](#QRadar.fetch) ⇒
+    * [.getCurrentUser()](#QRadar.getCurrentUser) ⇒ <code>Object</code>
+    * [.openOffense(offenseId, [openWindow])](#QRadar.openOffense)
+    * [.openAsset(assetId, [openWindow])](#QRadar.openAsset)
+    * [.openAssetForIpAddress(ipAddress, [openWindow])](#QRadar.openAssetForIpAddress)
+    * [.openEventSearch(aql, [openWindow])](#QRadar.openEventSearch)
+    * [.openFlowSearch(aql, [openWindow])](#QRadar.openFlowSearch)
+    * [.getNamedService(services, serviceName, serviceVersion)](#QRadar.getNamedService) ⇒ <code>Object</code>
+    * [.getNamedServiceEndpoint(service, endpointName)](#QRadar.getNamedServiceEndpoint) ⇒ <code>Object</code>
+    * [.buildNamedServiceEndpointRestArgs(restArgs, endpoint, [parameterValues], [bodyValue])](#QRadar.buildNamedServiceEndpointRestArgs) ⇒ <code>Object</code>
+    * [.callNamedServiceEndpoint(serviceName, serviceVersion, endpointName, restArgs, [parameterValues], [bodyValue])](#QRadar.callNamedServiceEndpoint)
 
 <a name="QRadar.getApplicationId"></a>
 
@@ -198,6 +161,22 @@ Opens the details page of an asset, either in a new window or in the Assets tab.
 | assetId | <code>String</code> \| <code>Number</code> |  | The id of the asset to be viewed. |
 | [openWindow] | <code>boolean</code> | <code>true</code> | If true, open the result in a new window.                                      Otherwise, open in the Assets tab. |
 
+<a name="QRadar.openAssetForIpAddress"></a>
+
+### QRadar.openAssetForIpAddress(ipAddress, [openWindow])
+Opens the details page of an asset for an IP address, either in a new window or in the Assets tab.
+
+**Kind**: static method of [<code>QRadar</code>](#QRadar)  
+**Throws**:
+
+- Error if ipAddress is not supplied or if the asset could not be displayed.
+
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| ipAddress | <code>String</code> |  | The IP address of the asset to be viewed. |
+| [openWindow] | <code>boolean</code> | <code>true</code> | If true, open the result in a new window.                                      Otherwise, open in the Assets tab. |
+
 <a name="QRadar.openEventSearch"></a>
 
 ### QRadar.openEventSearch(aql, [openWindow])
@@ -230,6 +209,25 @@ Runs a flow search with the specified AQL string, either in a new window or the 
 | aql | <code>String</code> |  | The AQL search string to execute. |
 | [openWindow] | <code>boolean</code> | <code>true</code> | If true, open the search in a new window.                                      Otherwise, open in the Flow Viewer tab. |
 
+<a name="QRadar.getNamedService"></a>
+
+### QRadar.getNamedService(services, serviceName, serviceVersion) ⇒ <code>Object</code>
+Selects and returns a service from a list retrieved by a /gui_app_framework/named_services
+REST API call.
+
+**Kind**: static method of [<code>QRadar</code>](#QRadar)  
+**Returns**: <code>Object</code> - The service with the given name and version from the services list.  
+**Throws**:
+
+- Error if the services list did not contain an entry with the given name and version.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| services | <code>Array</code> | The array returned by /gui_app_framework/named_services. |
+| serviceName | <code>String</code> | The name of the service to look for in services. |
+| serviceVersion | <code>String</code> | The version of the service to look for in services. |
+
 <a name="QRadar.getNamedServiceEndpoint"></a>
 
 ### QRadar.getNamedServiceEndpoint(service, endpointName) ⇒ <code>Object</code>
@@ -244,13 +242,13 @@ Selects and returns a service endpoint.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| service | <code>Object</code> | A service object as returned by [QRadar.getNamedService](#QRadar+getNamedService). |
+| service | <code>Object</code> | A service object as returned by [getNamedService](#QRadar.getNamedService). |
 | endpointName | <code>String</code> | The name of the endpoint to look for in the service object. |
 
 <a name="QRadar.buildNamedServiceEndpointRestArgs"></a>
 
 ### QRadar.buildNamedServiceEndpointRestArgs(restArgs, endpoint, [parameterValues], [bodyValue]) ⇒ <code>Object</code>
-Populates an arguments object to be used in a [QRadar.rest](QRadar#rest) call to a named service endpoint.
+Populates an arguments object to be used in a [rest](#QRadar.rest) call to a named service endpoint.
 
 **Kind**: static method of [<code>QRadar</code>](#QRadar)  
 **Returns**: <code>Object</code> - restArgs populated with properties from endpoint, parameterValues and bodyValue.  
@@ -258,12 +256,12 @@ Populates an arguments object to be used in a [QRadar.rest](QRadar#rest) call to
 
 - Error if a parameterValue property was not supplied for each endpoint PATH parameter.
 
-**See**: [QRadar.rest](QRadar#rest)  
+**See**: [rest](#QRadar.rest)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| restArgs | <code>Object</code> | A possibly empty object which will be populated with arguments for a                            call to [QRadar.rest](QRadar#rest). The properties of restArgs which can be                            populated by this function are: httpMethod, path, body and contentType.                            All other properties must be populated by the caller. |
-| endpoint | <code>Object</code> | A service endpoint object as returned                            by [QRadar.getNamedServiceEndpoint](QRadar#getNamedServiceEndpoint). |
+| restArgs | <code>Object</code> | A possibly empty object which will be populated with arguments for a                            call to [rest](#QRadar.rest). The properties of restArgs which can be                            populated by this function are: httpMethod, path, body and contentType.                            All other properties must be populated by the caller. |
+| endpoint | <code>Object</code> | A service endpoint object as returned                            by [getNamedServiceEndpoint](#QRadar.getNamedServiceEndpoint). |
 | [parameterValues] | <code>Object</code> | Contains properties whose values will be used to populate the                                     endpoint's PATH/QUERY/BODY parameters. |
 | [bodyValue] | <code>Object</code> | A complete body value to be supplied with a POST or PUT. |
 
@@ -283,10 +281,10 @@ picks out the specified service endpoint, and invokes it using the supplied para
 
 | Param | Type | Description |
 | --- | --- | --- |
-| serviceName | <code>String</code> | See [QRadar.getNamedService](#QRadar+getNamedService) serviceName. |
-| serviceVersion | <code>String</code> | See [QRadar.getNamedService](#QRadar+getNamedService) serviceVersion. |
-| endpointName | <code>String</code> | See [QRadar.getNamedServiceEndpoint](QRadar#getNamedServiceEndpoint) endpointName. |
-| restArgs | <code>Object</code> | See [QRadar.buildNamedServiceEndpointRestArgs](QRadar#buildNamedServiceEndpointRestArgs) restArgs. |
-| [parameterValues] | <code>Object</code> | See [QRadar.buildNamedServiceEndpointRestArgs](QRadar#buildNamedServiceEndpointRestArgs) parameterValues. |
-| [bodyValue] | <code>Object</code> | See [QRadar.buildNamedServiceEndpointRestArgs](QRadar#buildNamedServiceEndpointRestArgs) bodyValue. |
+| serviceName | <code>String</code> | See [getNamedService](#QRadar.getNamedService) serviceName. |
+| serviceVersion | <code>String</code> | See [getNamedService](#QRadar.getNamedService) serviceVersion. |
+| endpointName | <code>String</code> | See [getNamedServiceEndpoint](#QRadar.getNamedServiceEndpoint) endpointName. |
+| restArgs | <code>Object</code> | See [buildNamedServiceEndpointRestArgs](#QRadar.buildNamedServiceEndpointRestArgs) restArgs. |
+| [parameterValues] | <code>Object</code> | See [buildNamedServiceEndpointRestArgs](#QRadar.buildNamedServiceEndpointRestArgs) parameterValues. |
+| [bodyValue] | <code>Object</code> | See [buildNamedServiceEndpointRestArgs](#QRadar.buildNamedServiceEndpointRestArgs) bodyValue. |
 
