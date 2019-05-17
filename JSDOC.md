@@ -7,12 +7,12 @@ Static class providing utility functions for QRadar
 
 * [QRadar](#QRadar)
     * _instance_
-        * [.getSelectedRows()](#QRadar+getSelectedRows) ⇒ <code>Array</code>
         * [.openAssetForIpAddress(ipAddress, [openWindow])](#QRadar+openAssetForIpAddress)
         * [.getNamedService(services, serviceName, serviceVersion)](#QRadar+getNamedService) ⇒ <code>Object</code>
     * _static_
         * [.getApplicationId()](#QRadar.getApplicationId) ⇒ <code>Number</code>
         * [.getApplicationBaseUrl([id])](#QRadar.getApplicationBaseUrl) ⇒ <code>String</code>
+        * [.getSelectedRows()](#QRadar.getSelectedRows) ⇒ <code>Array</code>
         * [.getItemId()](#QRadar.getItemId) ⇒ <code>String</code>
         * [.rest(args)](#QRadar.rest)
         * [.fetch(path, options)](#QRadar.fetch) ⇒
@@ -24,18 +24,6 @@ Static class providing utility functions for QRadar
         * [.getNamedServiceEndpoint(service, endpointName)](#QRadar.getNamedServiceEndpoint) ⇒ <code>Object</code>
         * [.buildNamedServiceEndpointRestArgs(restArgs, endpoint, [parameterValues], [bodyValue])](#QRadar.buildNamedServiceEndpointRestArgs) ⇒ <code>Object</code>
         * [.callNamedServiceEndpoint(serviceName, serviceVersion, endpointName, restArgs, [parameterValues], [bodyValue])](#QRadar.callNamedServiceEndpoint)
-
-<a name="QRadar+getSelectedRows"></a>
-
-### qRadar.getSelectedRows() ⇒ <code>Array</code>
-Returns the ids of selected rows on a list page such as the offense or asset list.
-
-**Kind**: instance method of [<code>QRadar</code>](#QRadar)  
-**Returns**: <code>Array</code> - The ids of the selected rows.
-                 If no rows are selected, the array will be empty.  
-**Throws**:
-
-- Error if the current page does not contain a table of selectable rows.
 
 <a name="QRadar+openAssetForIpAddress"></a>
 
@@ -106,6 +94,18 @@ the page_scripts section of an application manifest.json file.
 | Param | Type | Description |
 | --- | --- | --- |
 | [id] | <code>Number</code> | The id of an application to get the base URL for.                        If not supplied, the id of the current application is used. |
+
+<a name="QRadar.getSelectedRows"></a>
+
+### QRadar.getSelectedRows() ⇒ <code>Array</code>
+Returns the ids of selected rows on a list page such as the offense or asset list.
+
+**Kind**: static method of [<code>QRadar</code>](#QRadar)  
+**Returns**: <code>Array</code> - The ids of the selected rows.
+                 If no rows are selected, the array will be empty.  
+**Throws**:
+
+- Error if the current page does not contain a table of selectable rows.
 
 <a name="QRadar.getItemId"></a>
 
